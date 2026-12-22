@@ -60,8 +60,10 @@
         .then(function () {
           form.reset();
           status.className = "form-status ok";
-          status.textContent = "Thanks. Your mockup link will arrive by email.";
-          if (window.umami) window.umami.track("mockup-request");
+          status.textContent = "Thanks, your request is in.";
+          var done = form.querySelector(".form-done");
+          if (done) done.hidden = false;
+          if (window.umami) window.umami.track(form.dataset.event || "mockup-request");
         })
         .catch(function () {
           status.className = "form-status err";
