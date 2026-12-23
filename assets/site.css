@@ -2,12 +2,20 @@
 @font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* Stand-ins shown until the real fonts arrive, stretched to the same letter widths so the page doesn't jump (layout shift) */
+@font-face{font-family:"Newsreader Georgia";src:local("Georgia"),local("Gelasio");font-style:normal;font-weight:100 900;size-adjust:96.2%;ascent-override:76.4%;descent-override:27.5%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Newsreader Georgia";src:local("Georgia Italic"),local("Georgia-Italic"),local("Gelasio Italic");font-style:italic;font-weight:100 900;size-adjust:88.5%;ascent-override:83.0%;descent-override:29.9%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Newsreader Times";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Tinos");font-style:normal;font-weight:100 900;size-adjust:104.4%;ascent-override:70.4%;descent-override:25.4%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Newsreader Times";src:local("Times New Roman Italic"),local("TimesNewRomanPS-ItalicMT"),local("Liberation Serif Italic"),local("Tinos Italic");font-style:italic;font-weight:100 900;size-adjust:97.6%;ascent-override:75.3%;descent-override:27.2%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Newsreader Noto";src:local("Noto Serif"),local("NotoSerif");font-style:normal;font-weight:100 900;size-adjust:89.1%;ascent-override:82.5%;descent-override:29.7%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Inter Arial";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo");font-style:normal;font-weight:100 900;size-adjust:107.3%;ascent-override:90.3%;descent-override:22.5%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
+@font-face{font-family:"Inter Roboto";src:local("Roboto"),local("Roboto Regular");font-style:normal;font-weight:100 900;size-adjust:107.3%;ascent-override:90.3%;descent-override:22.5%;line-gap-override:0%;unicode-range:U+20-7E,U+A0-FF,U+2013-2026}
 
 :root{
   --ivory:#F7F5F0;--sand:#EFECE5;--white:#FFFFFF;--ink:#15171C;--ink-2:#3C414B;--muted:#555B66;
   --rule:#D9D5CC;--field:#9C9A93;--accent:#7B2D26;--accent-dark:#5A1F1A;
   --on-dark:#F7F5F0;--on-dark-2:#D4D6DB;--on-dark-3:#9EA2AB;--dark-rule:#3A3D45;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader","Newsreader Georgia","Newsreader Noto","Newsreader Times",Georgia,"Times New Roman",serif;--sans:"Inter","Inter Arial","Inter Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1200px;--pad:32px;
 }
 *,*::before,*::after{box-sizing:border-box}
