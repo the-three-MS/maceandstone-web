@@ -236,3 +236,23 @@ body{padding-bottom:104px}
   .cb-wa{background:var(--white);color:var(--ink)}
 }
 .care .badge{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* "Change style" button (tools/styles.py, docs/STYLES.md). Only shown when scripts run. The chosen style loads its own small
+   file after this one; the pill looks 34px high but the part you can tap is 44px. */
+.look-btn,.look-reset{display:none}
+html.js .look-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.look-btn::after{content:"";position:absolute;inset:-6px 0}
+.look-btn:hover{background:var(--ink);color:var(--ivory)}
+.look-btn svg{transition:transform .4s}.look-btn:hover svg{transform:rotate(90deg)}
+.look-btn[aria-busy="true"]{opacity:.6}
+.site-head .nav{margin-left:auto}
+html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.look-note{position:fixed;left:24px;bottom:24px;z-index:19;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;max-width:440px;padding:14px 18px;border:1px solid var(--ivory);border-radius:10px;background:var(--ink);color:var(--ivory);font-size:15px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.look-note[hidden]{display:none}
+.look-note button{min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media (max-width:720px){.look-note{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:none}}
+@media (max-width:640px){
+  .site-head .nav{order:3;flex-basis:100%;margin-left:0}
+  html.js .look-btn{height:30px;padding:0 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.look-btn svg{transition:none}}

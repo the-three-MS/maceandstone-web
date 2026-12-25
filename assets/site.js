@@ -15,6 +15,96 @@
     }
   } catch (err) { /* analytics must never break the page */ }
 
+  // "Change style" button: a random style the visitor hasn't seen yet, without a reload. The choice lasts until the tab is
+  // closed (sessionStorage). The small script in <head> applies it on the next pages before anything is drawn.
+  (function () {
+    var btn = document.querySelector(".look-btn"), note = document.querySelector(".look-note"), root = document.documentElement;
+    if (!btn || !note) return;
+    var looks = JSON.parse(btn.dataset.looks), base = btn.dataset.base; // [{id, name, bg}], the original first with id ""
+    var theme = document.querySelector('meta[name="theme-color"]'), timer;
+    var store = {
+      get: function (k) { try { return sessionStorage.getItem(k) || ""; } catch (err) { return ""; } },
+      set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (err) { /* private mode: lasts for this page only */ } }
+    };
+    function current() { return root.dataset.look || ""; }
+    function find(id) { return looks.filter(function (l) { return l.id === id; })[0]; }
+    function tint() { theme.content = find(current()).bg; }
+
+    // Keep what the visitor is reading in place: the styles have different heights.
+    function anchor() {
+      var top = document.querySelector(".site-top").offsetHeight;
+      return Array.prototype.filter.call(document.querySelectorAll("main>section"), function (s) {
+        return s.getBoundingClientRect().bottom > top + 40; })[0];
+    }
+
+    function apply(id, done) {
+      var old = document.getElementById("look-css"), link = null;
+      function swap() {
+        var el = window.scrollY > 40 ? anchor() : null, box = el && el.getBoundingClientRect(), part = el && box.top / box.height;
+        if (link) { link.media = "all"; link.id = "look-css"; }
+        if (old) old.remove();
+        if (id) root.dataset.look = id; else delete root.dataset.look;
+        tint();
+        if (el) {
+          box = el.getBoundingClientRect();
+          window.scrollTo({ top: window.scrollY + box.top - part * box.height, behavior: "instant" });
+        }
+      }
+      function show() {
+        store.set("look", id);
+        var calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+        if (document.startViewTransition && !calm) document.startViewTransition(swap); else swap();
+        done(true);
+      }
+      if (!id) return show();
+      link = document.createElement("link");
+      link.rel = "stylesheet"; link.media = "print"; // loads without showing; swap() switches it on
+      link.href = base + id + ".css";
+      link.onload = function () { link.onload = null; show(); };
+      link.onerror = function () { link.remove(); done(false); };
+      (old || document.querySelector('link[href$="site.css"]')).after(link);
+    }
+
+    function change(id, withNote) {
+      if (id === current() || btn.getAttribute("aria-busy") === "true") return;
+      btn.setAttribute("aria-busy", "true");
+      apply(id, function (ok) {
+        btn.removeAttribute("aria-busy");
+        if (!ok) return;
+        if (window.umami) window.umami.track("change-style", { style: id || "original" });
+        note.hidden = !withNote;
+        if (!withNote) return;
+        note.querySelector("p").textContent = id ? "Style: " + find(id).name + ". Same site, same words, new design."
+                                                 : "Back to our own style.";
+        note.querySelector("button").hidden = !id;
+        clearTimeout(timer);
+        timer = setTimeout(hide, 9000);
+      });
+    }
+    function hide() {
+      if (note.matches(":hover") || note.contains(document.activeElement)) { timer = setTimeout(hide, 3000); return; }
+      note.hidden = true;
+    }
+
+    btn.addEventListener("click", function () {
+      var seen = store.get("look-seen").split(",");
+      seen.push(current() || "original");
+      var left = looks.filter(function (l) { return seen.indexOf(l.id || "original") === -1; });
+      if (!left.length) { // seen them all: start again, but never the same one twice in a row
+        seen = [current() || "original"];
+        left = looks.filter(function (l) { return l.id !== current(); });
+      }
+      store.set("look-seen", seen.filter(Boolean).join(","));
+      change(left[Math.floor(Math.random() * left.length)].id, true);
+    });
+    document.querySelectorAll("[data-look-reset]").forEach(function (b) {
+      b.addEventListener("click", function () { change("", false); btn.focus({ preventScroll: true }); });
+    });
+    // Back button: the browser may bring back a page as it was before the style changed.
+    window.addEventListener("pageshow", function (e) { if (e.persisted && find(store.get("look"))) change(store.get("look"), false); });
+    tint();
+  })();
+
   // Industry tabs (home page pricing). Without JS, all three panels show one after another.
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
