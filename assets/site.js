@@ -18,10 +18,10 @@
   // "Change style" button: a random style the visitor hasn't seen yet, without a reload. The choice lasts until the tab is
   // closed (sessionStorage). The small script in <head> applies it on the next pages before anything is drawn.
   (function () {
-    var btn = document.querySelector(".look-btn"), note = document.querySelector(".look-note"), root = document.documentElement;
-    if (!btn || !note) return;
+    var btn = document.querySelector(".look-btn"), status = document.querySelector(".look-status"), root = document.documentElement;
+    if (!btn || !status) return;
     var looks = JSON.parse(btn.dataset.looks), base = btn.dataset.base; // [{id, name, bg}], the original first with id ""
-    var theme = document.querySelector('meta[name="theme-color"]'), timer;
+    var theme = document.querySelector('meta[name="theme-color"]');
     var store = {
       get: function (k) { try { return sessionStorage.getItem(k) || ""; } catch (err) { return ""; } },
       set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (err) { /* private mode: lasts for this page only */ } }
@@ -65,25 +65,15 @@
       (old || document.querySelector('link[href*="site.css"]')).after(link);
     }
 
-    function change(id, withNote) {
+    function change(id) {
       if (id === current() || btn.getAttribute("aria-busy") === "true") return;
       btn.setAttribute("aria-busy", "true");
       apply(id, function (ok) {
         btn.removeAttribute("aria-busy");
         if (!ok) return;
         if (window.umami) window.umami.track("change-style", { style: id || "original" });
-        note.hidden = !withNote;
-        if (!withNote) return;
-        note.querySelector("p").textContent = id ? "Style: " + find(id).name + ". Same site, same words, new design."
-                                                 : "Back to our own style.";
-        note.querySelector("button").hidden = !id;
-        clearTimeout(timer);
-        timer = setTimeout(hide, 9000);
+        status.textContent = id ? "Style: " + find(id).name : "Back to our own style"; // for screen readers, not shown
       });
-    }
-    function hide() {
-      if (note.matches(":hover") || note.contains(document.activeElement)) { timer = setTimeout(hide, 3000); return; }
-      note.hidden = true;
     }
 
     btn.addEventListener("click", function () {
@@ -95,13 +85,13 @@
         left = looks.filter(function (l) { return l.id !== current(); });
       }
       store.set("look-seen", seen.filter(Boolean).join(","));
-      change(left[Math.floor(Math.random() * left.length)].id, true);
+      change(left[Math.floor(Math.random() * left.length)].id);
     });
     document.querySelectorAll("[data-look-reset]").forEach(function (b) {
-      b.addEventListener("click", function () { change("", false); btn.focus({ preventScroll: true }); });
+      b.addEventListener("click", function () { change(""); btn.focus({ preventScroll: true }); });
     });
     // Back button: the browser may bring back a page as it was before the style changed.
-    window.addEventListener("pageshow", function (e) { if (e.persisted && find(store.get("look"))) change(store.get("look"), false); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted && find(store.get("look"))) change(store.get("look")); });
     tint();
   })();
 

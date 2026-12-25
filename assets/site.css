@@ -247,10 +247,7 @@ html.js .look-btn{position:relative;display:inline-flex;align-items:center;gap:8
 .look-btn[aria-busy="true"]{opacity:.6}
 .site-head .nav{margin-left:auto}
 html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-.look-note{position:fixed;left:24px;bottom:24px;z-index:19;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;max-width:440px;padding:14px 18px;border:1px solid var(--ivory);border-radius:10px;background:var(--ink);color:var(--ivory);font-size:15px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.28)}
-.look-note[hidden]{display:none}
-.look-note button{min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
-@media (max-width:720px){.look-note{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:none}}
+.look-status{position:fixed;left:0;top:0;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* screen readers only */
 @media (max-width:640px){
   .site-head{column-gap:8px} /* logo left, button top right on one line; on the few phones under 360px it may sit below the logo, still right */
   .site-head .nav{order:3;flex-basis:100%;margin-left:0}
