@@ -59,10 +59,10 @@
       if (!id) return show();
       link = document.createElement("link");
       link.rel = "stylesheet"; link.media = "print"; // loads without showing; swap() switches it on
-      link.href = base + id + ".css";
+      link.href = base + id + ".css?v=" + btn.dataset.v;
       link.onload = function () { link.onload = null; show(); };
       link.onerror = function () { link.remove(); done(false); };
-      (old || document.querySelector('link[href$="site.css"]')).after(link);
+      (old || document.querySelector('link[href*="site.css"]')).after(link);
     }
 
     function change(id, withNote) {

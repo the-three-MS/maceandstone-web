@@ -252,7 +252,8 @@ html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:non
 .look-note button{min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 @media (max-width:720px){.look-note{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:none}}
 @media (max-width:640px){
+  .site-head{column-gap:8px} /* logo left, button top right on one line; on the few phones under 360px it may sit below the logo, still right */
   .site-head .nav{order:3;flex-basis:100%;margin-left:0}
-  html.js .look-btn{height:30px;padding:0 12px;font-size:13px}
+  html.js .look-btn{margin-left:auto;height:30px;padding:0 12px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.look-btn svg{transition:none}}
