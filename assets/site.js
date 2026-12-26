@@ -30,6 +30,19 @@
     function find(id) { return looks.filter(function (l) { return l.id === id; })[0]; }
     function tint() { theme.content = find(current()).bg; }
 
+    // Living styles bring a small script of their own (tools/looks/). It loads with the style and is stopped when the style goes.
+    var live = null;
+    function play() {
+      var id = current(), all = window.MSLooks = window.MSLooks || {};
+      if (live) { live.stop(); live = null; }
+      if (!find(id).js) return;
+      function start() { if (!live && current() === id && all[id]) live = all[id](); }
+      if (all[id]) return start();
+      var s = document.createElement("script");
+      s.src = base + id + ".js?v=" + btn.dataset.v; s.onload = start;
+      document.head.appendChild(s);
+    }
+
     // Keep what the visitor is reading in place: the styles have different heights.
     function anchor() {
       var top = document.querySelector(".site-top").offsetHeight;
@@ -44,7 +57,7 @@
         if (link) { link.media = "all"; link.id = "look-css"; }
         if (old) old.remove();
         if (id) root.dataset.look = id; else delete root.dataset.look;
-        tint();
+        tint(); play();
         if (el) {
           box = el.getBoundingClientRect();
           window.scrollTo({ top: window.scrollY + box.top - part * box.height, behavior: "instant" });
@@ -92,7 +105,7 @@
     });
     // Back button: the browser may bring back a page as it was before the style changed.
     window.addEventListener("pageshow", function (e) { if (e.persisted && find(store.get("look"))) change(store.get("look")); });
-    tint();
+    tint(); play();
   })();
 
   // Industry tabs (home page pricing). Without JS, all three panels show one after another.
