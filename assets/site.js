@@ -105,6 +105,10 @@
         left = looks.filter(function (l) { return l.id !== current(); });
       }
       store.set("look-seen", seen.filter(Boolean).join(","));
+      // Clearly different from this one: another page tone (t) and other letters (f); when none is left, the tone counts more.
+      var now = find(current());
+      function other(keys) { return left.filter(function (l) { return keys.every(function (k) { return l[k] !== now[k]; }); }); }
+      left = [["t", "f"], ["t"], ["f"], []].map(other).filter(function (l) { return l.length; })[0];
       change(left[Math.floor(Math.random() * left.length)].id);
     });
     document.querySelectorAll("[data-look-reset]").forEach(function (b) {
