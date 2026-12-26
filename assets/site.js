@@ -80,6 +80,13 @@
 
     function change(id) {
       if (id === current() || btn.getAttribute("aria-busy") === "true") return;
+      var page = find(id).page;
+      if (page || find(current()).page) { // the bold page (tools/bold.py) is a page of its own: go there, or from there to the homepage
+        if (!page) store.set("look", id);
+        if (window.umami) window.umami.track("change-style", { style: id || "original" });
+        location.href = base + (page || "../../");
+        return;
+      }
       btn.setAttribute("aria-busy", "true");
       apply(id, function (ok) {
         btn.removeAttribute("aria-busy");
@@ -104,7 +111,7 @@
       b.addEventListener("click", function () { change(""); btn.focus({ preventScroll: true }); });
     });
     // Back button: the browser may bring back a page as it was before the style changed.
-    window.addEventListener("pageshow", function (e) { if (e.persisted && find(store.get("look"))) change(store.get("look")); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted && !find(current()).page && find(store.get("look"))) change(store.get("look")); });
     tint(); play();
   })();
 
