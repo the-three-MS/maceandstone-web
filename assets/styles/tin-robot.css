@@ -40,9 +40,9 @@ main>.wrap:first-child:has(.h1+.lede)::after{content:"";display:block;height:300
 .brand::before,.brand::after{content:"";flex:1;height:3px;background:var(--accent)}
 .site-head .nav{margin:6px 0 0;gap:36px;font:800 19px var(--serif)}html.js .look-btn{position:fixed;right:28px;top:22px;z-index:16;background:#fff}html.js .look-btn:hover{background:var(--ink)}
 html{scroll-padding-top:20px}
-main>.wrap:first-child:has(.h1+.lede){min-height:640px;padding-top:56px!important;padding-right:calc((100vw - min(100vw,1200px))/2 + 56%)!important;padding-bottom:70px!important}
+main>.wrap:first-child:has(.h1+.lede){min-height:640px;padding-top:56px!important;padding-right:calc((100vw - min(100vw,1200px))/2 + min(56%,672px))!important;padding-bottom:70px!important}
 main>.wrap:first-child:has(.h1+.lede)::before{background-position:100% 100%;left:22%}
-main>.wrap:first-child:has(.h1+.lede)::after{position:absolute;right:max(20px,calc((100vw - 1200px)/2));bottom:0;width:44%;height:88%;margin:0;background-size:contain}
+main>.wrap:first-child:has(.h1+.lede)::after{position:absolute;right:max(20px,calc((100vw - 1200px)/2));bottom:0;width:min(44%,528px);height:88%;margin:0;background-size:contain}
 .split-top{flex-wrap:nowrap}main>section:nth-of-type(even)>.split-top{flex-direction:row-reverse}
 .grid3>*:nth-child(2){transform:translateY(34px)}
 }

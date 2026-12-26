@@ -40,7 +40,7 @@ em,.it,.brand .amp{font-style:normal}
 main>.wrap:first-child:has(>.h1+.lede){position:relative;padding-bottom:430px!important}
 .lm-map{left:20px;right:20px;bottom:24px;height:380px}
 @media (min-width:1000px){
-main>.wrap:first-child:has(>.h1+.lede){min-height:min(780px,calc(100vh - 70px));padding-right:calc(44% + 32px)!important;padding-bottom:64px!important}
+main>.wrap:first-child:has(>.h1+.lede){min-height:min(780px,calc(100vh - 70px));padding-right:calc(min(44%,528px) + 32px)!important;padding-bottom:64px!important}
 main>.wrap:first-child:has(>.h1+.lede)>.h1{font-size:clamp(50px,5.5vw,76px)!important}
 .lm-map{left:58%;right:24px;top:32px;bottom:32px;height:auto}
 .lm-map a{font-size:24px}

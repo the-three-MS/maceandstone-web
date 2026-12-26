@@ -46,7 +46,7 @@ body{padding-left:250px}
 .site-top{width:250px;background:none}.site-head{padding:56px 24px 40px 48px;align-items:flex-start;justify-content:flex-start;gap:44px}
 .site-head .nav{align-items:flex-start;gap:20px}
 .wrap{max-width:1080px;margin-left:0}
-main>.wrap:first-child:has(.h1+.lede){padding:120px calc(27% + 88px) 90px 32px!important;text-align:right}
+main>.wrap:first-child:has(.h1+.lede){padding:120px calc(min(27%,292px) + 88px) 90px 32px!important;text-align:right}
 main>.wrap:first-child:has(.h1+.lede) :is(main>.wrap>*:not(.split),main>.wrap>.split>div:first-child>*,main>.wrap>.split>div:last-child){margin-left:auto!important}main>.wrap:first-child:has(.h1+.lede) :is(main>.wrap>.actions,main>.wrap>.split>div:first-child>.actions){justify-content:flex-start;flex-direction:row-reverse}main>.wrap:first-child:has(.h1+.lede) :is(main>.wrap>.chips,main>.wrap>.split>div:first-child>.chips){justify-content:flex-end}
 main :is(section.wrap.section,section>.wrap.section):not(.split,.center,:has(.tiers,.split)){display:grid;grid-template-columns:minmax(0,73%) minmax(0,27%);column-gap:40px}
 main :is(section.wrap.section,section>.wrap.section):not(.split,.center,:has(.tiers,.split))>*{grid-column:1;min-width:0}

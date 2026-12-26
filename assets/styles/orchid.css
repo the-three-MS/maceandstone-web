@@ -32,7 +32,7 @@ main>.wrap:first-child:has(.h1+.lede)::before{content:"";display:block;height:30
 .tier,.form,.care>div{box-shadow:0 20px 60px rgba(142,26,123,.13);border-color:transparent}.tier.rec{border:1px solid var(--accent)}.tier .name{font:400 42px/1.2 "Snell Roundhand","Apple Chancery","Segoe Script","URW Chancery L","Newsreader","Newsreader Georgia","Newsreader Noto",Georgia,serif}.tier .amount{font-weight:300}
 @media (min-width:1000px){
 :root{--wrap:1000px}
-main>.wrap:first-child:has(.h1+.lede){position:relative;max-width:1200px;min-height:min(780px,calc(100vh - 70px));padding-left:46%!important;padding-top:84px!important}
+main>.wrap:first-child:has(.h1+.lede){position:relative;max-width:1200px;min-height:min(780px,calc(100vh - 70px));padding-left:min(46%,552px)!important;padding-top:84px!important}
 main>.wrap:first-child:has(.h1+.lede)::before{position:absolute;left:4%;top:-64px;width:38%;height:calc(100% + 40px);margin:0;background-size:contain;background-position:50% 0;-webkit-box-reflect:below -40px linear-gradient(transparent 82%,rgba(0,0,0,.22));z-index:1;pointer-events:none}
 .site-head{max-width:1200px}
 main :is(section.wrap.section,section>.wrap.section):not(.split,.center,:has(.tiers,.split)){display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:90px}
