@@ -1,4 +1,4 @@
-// "Tall Windows": the four menu links again, as four tall windows, each with its own view (our drawings). Pointing at one opens it (CSS).
+// "Tall Windows": the first four menu links again, as four tall windows, each with its own view (our drawings). Pointing at one opens it (CSS).
 (window.MSLooks = window.MSLooks || {})["tall-windows"] = function () {
   "use strict";
   var hero = document.querySelector("main>.wrap:first-child:has(.h1+.lede)"), row = null;
@@ -16,6 +16,7 @@
   if (hero) {
     row = document.createElement("div"); row.className = "tw-row";
     document.querySelectorAll(".nav a").forEach(function (a, i) {
+      if (i >= VIEWS.length) return; // one window per drawing; "Free guide" stays in the menu
       var b = document.createElement("a"), s = document.createElement("span");
       b.href = a.getAttribute("href"); s.textContent = a.textContent; b.style.setProperty("--view", VIEWS[i % VIEWS.length]); b.append(s); row.append(b);
     });
