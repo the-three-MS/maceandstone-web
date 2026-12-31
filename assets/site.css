@@ -1,4 +1,5 @@
-/* Mace and Stone — "Ledger" direction. Colours: ivory #F7F5F0, ink #15171C, oxblood #7B2D26. */
+/* Mace and Stone. The base every "Change style" look builds on (the former "Ledger" look: ivory #F7F5F0, ink #15171C, oxblood
+   #7B2D26). The standard look, "Stone wall", is at the end of this file. */
 @font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -254,3 +255,97 @@ html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:non
   html.js .look-btn{margin-left:auto;height:30px;padding:0 12px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.look-btn svg{transition:none}}
+
+/* "Stone wall", the standard look (Daniel, 31 Dec 2026, Q-129). Three things never change: Archivo, wide in headings;
+   river green; lichen yellow, only for calling us. Everything here is limited to :root:not([data-look]), so the
+   "Change style" looks, which build on the rules above, stay as they are. The wall is drawn by tools/wall.py. */
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:400 900;font-stretch:100% 125%;font-style:normal;font-display:swap}
+/* Stand-ins until Archivo has loaded, stretched to its width so the lines don't jump. Measured in Chromium against Arial, 31 Dec 2026. */
+@font-face{font-family:"Archivo Text";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Arimo"),local("Roboto"),local("Roboto Regular");font-weight:100 900;size-adjust:98%;ascent-override:89.6%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:"Archivo Head";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:100 900;size-adjust:119%;ascent-override:73.8%;descent-override:17.6%;line-gap-override:0%}
+.wall{display:none}
+:root:not([data-look]){
+  --ivory:#F3F6F4;--sand:#DCE4E0;--ink:#10201E;--ink-2:#33443F;--muted:#4B5C57;--rule:#C3CEC9;--field:#7E8E88;
+  --accent:#0B4F4A;--accent-dark:#07332F;--on-dark:#fff;--on-dark-2:#D5E4E0;--on-dark-3:#B5CCC6;--dark-rule:#2B6B65;
+  --call:#F5C518;--call-dark:#FFD84A;--serif:"Archivo","Archivo Head",Arial,sans-serif;--sans:"Archivo","Archivo Text",Arial,sans-serif;
+  --cut:10px 15px 9px 13px/13px 9px 15px 10px;
+}
+:root:not([data-look]){
+  & ::selection{background:var(--call);color:#10201E}
+  & main{overflow-x:clip}
+  & :is(.h1,.h2,.h3,.brand,.niche-card h3,.tier .name,.stat .num,.scores .num,.callout .big,.steps .n,.founders .fn,.prose h2,.rows .row .grow strong,.rows .row .grow:not(:has(strong)),.faq summary){font-family:var(--serif);font-stretch:118%;letter-spacing:-.018em}
+  & .h1{font-weight:750;line-height:1.06;font-size:clamp(35px,4.7vw,64px)!important;letter-spacing:-.03em}
+  & .h2{font-weight:720;font-size:clamp(28px,3.3vw,44px);line-height:1.13;letter-spacing:-.025em}
+  & :is(.h3,.tier .name,.founders .fn,.prose h2){font-weight:700;font-size:23px}
+  & :is(.niche-card h3,.tier .name){font-size:26px!important}
+  & .brand{font-weight:800;font-stretch:125%;font-size:23px;letter-spacing:-.03em}
+  & .brand .amp{font-style:normal;font-family:inherit;color:var(--accent)}
+  & :is(.stat .num,.scores .num){font-weight:750;font-size:52px;letter-spacing:-.04em}
+  & .callout{border-color:var(--rule);border-radius:var(--cut);background:var(--ivory)}
+  & .callout .big{font-weight:600;font-size:21px;line-height:1.35;letter-spacing:-.01em}
+  & :is(.callout .lbl,.tier .badge,.care .badge,.eyebrow){text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+  & :is(.rows .row .grow strong,.rows .row .grow:not(:has(strong)),.faq summary){font-weight:650;font-size:18px}
+  & .faq summary::after{font-weight:500}
+  & .small{font-size:14px}
+
+  /* yellow means "call us", and nothing else is yellow */
+  & .btn,& .field :is(input,textarea,select){border-radius:var(--cut)}
+  & .btn{font-weight:650}
+  & .btn-primary{background:var(--call);color:#10201E}
+  & .btn-primary:hover{background:var(--call-dark);color:#10201E}
+  & .btn-ink{background:var(--accent);color:#fff}
+  & .btn-ink:hover{background:var(--accent-dark)}
+  & .btn-line{border:2px solid var(--accent);color:var(--accent)}
+  & .btn-line:hover{background:var(--accent);color:#fff}
+  & .cb-book,& .cb-book:hover{background:var(--call);color:#10201E}
+  & .contact-bar a{font-weight:650}
+  & .cb-tel{background:var(--accent);color:#fff}
+  & .chip{border-radius:var(--cut)}
+
+  /* the first screen: river green to both edges of the window */
+  & .site-top{border-bottom-color:transparent}
+  & main>section:first-child:not(.prose,.center,.split){
+    --ivory:#0B4F4A;--ink:#fff;--ink-2:#E2EDEA;--muted:#C5D9D4;--accent:#fff;--accent-dark:#fff;--rule:#2B6B65;
+    position:relative;color:#fff;background:#0B4F4A;border-image:linear-gradient(#0B4F4A 0 0) 0 fill/0/0 100vw}
+  & main>section:first-child :focus-visible{outline-color:var(--call)}
+  & .dark{background:#0B4F4A}
+  & .dark a:not(.btn){color:#fff}
+  & .dark .founders .fr{color:var(--on-dark-2)}
+  & .stats{background:none;border:0;gap:32px}
+  & .stat{background:none;padding:24px 0 0;border-top:3px solid #B3BEB9}
+
+  /* blocks are stones: a face, uneven corners, no hairline boxes */
+  & .grid3:has(.niche-card){gap:14px}
+  & .niche-card{background:var(--sand);border:0;padding:30px 28px;border-radius:22px 30px 18px 26px/26px 18px 30px 22px}
+  & .niche-card:nth-child(2){background:#CBD6D1;border-radius:28px 18px 26px 20px/20px 28px 18px 26px}
+  & .niche-card:nth-child(3){background:#BCCAC4}
+  & .niche-card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  & .tiers{gap:14px}
+  & :is(.tier,.form,.care>div){border:0;border-radius:22px 28px 18px 26px/26px 18px 28px 22px}
+  & :is(.paper,main>section:first-child) .form{border:1px solid var(--rule)}
+  & .tier.rec{border:0;box-shadow:inset 0 0 0 3px var(--accent)}
+  & .scores{background:none;border:0;gap:14px}
+  & .scores>div{border-radius:18px 24px 16px 22px/22px 16px 24px 18px}
+  & .steps li{border-top:3px solid var(--accent)}
+
+  & .hero-home{min-height:660px}
+  & .hero-home .wall{display:block;overflow:hidden;position:absolute;top:0;bottom:0;left:calc(50% + 48px);right:min(0px,600px - 50vw)}
+  & .wall svg{position:absolute;left:0;bottom:0;max-width:none}
+  & .wall text{font-family:var(--sans)}
+  & .wall .wide{font-stretch:118%;letter-spacing:-.03em}
+}
+@media (min-width:1041px){
+  :root:not([data-look]) .hero-home>:not(.wall){max-width:560px!important}
+}
+@media (max-width:1040px){
+  :root:not([data-look]) .hero-home{min-height:0;padding-bottom:0!important}
+  :root:not([data-look]) .hero-home .wall{position:relative;left:auto;right:auto;height:470px;margin:44px calc(50% - 50vw) 0}
+  :root:not([data-look]) .wall svg{left:min(0px,50% - 352px);top:-36px;bottom:auto}
+}
+@media (max-width:640px){
+  :root:not([data-look]) .brand{font-size:21px}
+  :root:not([data-look]) .lede{margin-top:20px;font-size:18px}
+  :root:not([data-look]) .actions{margin-top:26px}
+  :root:not([data-look]) .hero-home .wall{height:410px}
+  :root:not([data-look]) .wall svg{width:1376px;height:576px;left:calc(50% - 282px)}
+}
