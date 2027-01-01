@@ -257,7 +257,7 @@ html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:non
 @media (prefers-reduced-motion:reduce){.look-btn svg{transition:none}}
 
 /* "Stone wall", the standard look (Daniel, 31 Dec 2026, Q-129). Three things never change: Archivo, wide in headings;
-   river green; lichen yellow, only for calling us. Everything here is limited to :root:not([data-look]), so the
+   deep blue (river green until 1 Jan 2027, Q-140); lichen yellow, only for calling us. Everything here is limited to :root:not([data-look]), so the
    "Change style" looks, which build on the rules above, stay as they are. The wall is drawn by tools/wall.py. */
 @font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:400 900;font-stretch:100% 125%;font-style:normal;font-display:swap}
 /* Stand-ins until Archivo has loaded, stretched to its width so the lines don't jump. Measured in Chromium against Arial, 31 Dec 2026. */
@@ -265,13 +265,13 @@ html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:non
 @font-face{font-family:"Archivo Head";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold"),local("Roboto Bold"),local("Roboto-Bold");font-weight:100 900;size-adjust:119%;ascent-override:73.8%;descent-override:17.6%;line-gap-override:0%}
 .wall{display:none}
 :root:not([data-look]){
-  --ivory:#F3F6F4;--sand:#DCE4E0;--ink:#10201E;--ink-2:#33443F;--muted:#4B5C57;--rule:#C3CEC9;--field:#7E8E88;
-  --accent:#0B4F4A;--accent-dark:#07332F;--on-dark:#fff;--on-dark-2:#D5E4E0;--on-dark-3:#B5CCC6;--dark-rule:#2B6B65;
+  --ivory:#F3F5F8;--sand:#DCE2E9;--ink:#101C28;--ink-2:#334150;--muted:#4B5867;--rule:#C3CBD5;--field:#7E8A98;
+  --accent:#0B2F4D;--accent-dark:#071F34;--on-dark:#fff;--on-dark-2:#D5DFEA;--on-dark-3:#B5C5D5;--dark-rule:#2F5578;
   --call:#F5C518;--call-dark:#FFD84A;--serif:"Archivo","Archivo Head",Arial,sans-serif;--sans:"Archivo","Archivo Text",Arial,sans-serif;
   --cut:10px 15px 9px 13px/13px 9px 15px 10px;
 }
 :root:not([data-look]){
-  & ::selection{background:var(--call);color:#10201E}
+  & ::selection{background:var(--call);color:#101C28}
   & main{overflow-x:clip}
   & :is(.h1,.h2,.h3,.brand,.niche-card h3,.tier .name,.stat .num,.scores .num,.callout .big,.steps .n,.founders .fn,.prose h2,.rows .row .grow strong,.rows .row .grow:not(:has(strong)),.faq summary){font-family:var(--serif);font-stretch:118%;letter-spacing:-.018em}
   & .h1{font-weight:750;line-height:1.06;font-size:clamp(35px,4.7vw,64px)!important;letter-spacing:-.03em}
@@ -291,34 +291,35 @@ html[data-look] .look-reset{display:inline;padding:8px 0;border:0;background:non
   /* yellow means "call us", and nothing else is yellow */
   & .btn,& .field :is(input,textarea,select){border-radius:var(--cut)}
   & .btn{font-weight:650}
-  & .btn-primary{background:var(--call);color:#10201E}
-  & .btn-primary:hover{background:var(--call-dark);color:#10201E}
+  & .btn-primary{background:var(--call);color:#000;font-weight:800;font-size:18px}
+  & .btn-primary:hover{background:var(--call-dark);color:#000}
   & .btn-ink{background:var(--accent);color:#fff}
   & .btn-ink:hover{background:var(--accent-dark)}
   & .btn-line{border:2px solid var(--accent);color:var(--accent)}
   & .btn-line:hover{background:var(--accent);color:#fff}
-  & .cb-book,& .cb-book:hover{background:var(--call);color:#10201E}
+  & .cb-book,& .cb-book:hover{background:var(--call);color:#000}
   & .contact-bar a{font-weight:650}
+  & .contact-bar .cb-book{font-weight:800;font-size:16px}
   & .cb-tel{background:var(--accent);color:#fff}
   & .chip{border-radius:var(--cut)}
 
-  /* the first screen: river green to both edges of the window */
+  /* the first screen: deep blue to both edges of the window */
   & .site-top{border-bottom-color:transparent}
   & main>section:first-child:not(.prose,.center,.split){
-    --ivory:#0B4F4A;--ink:#fff;--ink-2:#E2EDEA;--muted:#C5D9D4;--accent:#fff;--accent-dark:#fff;--rule:#2B6B65;
-    position:relative;color:#fff;background:#0B4F4A;border-image:linear-gradient(#0B4F4A 0 0) 0 fill/0/0 100vw}
+    --ivory:#0B2F4D;--ink:#fff;--ink-2:#E2E9F1;--muted:#C5D1DE;--accent:#fff;--accent-dark:#fff;--rule:#2F5578;
+    position:relative;color:#fff;background:#0B2F4D;border-image:linear-gradient(#0B2F4D 0 0) 0 fill/0/0 100vw}
   & main>section:first-child :focus-visible{outline-color:var(--call)}
-  & .dark{background:#0B4F4A}
+  & .dark{background:#0B2F4D}
   & .dark a:not(.btn){color:#fff}
   & .dark .founders .fr{color:var(--on-dark-2)}
   & .stats{background:none;border:0;gap:32px}
-  & .stat{background:none;padding:24px 0 0;border-top:3px solid #B3BEB9}
+  & .stat{background:none;padding:24px 0 0;border-top:3px solid #B3BCC7}
 
   /* blocks are stones: a face, uneven corners, no hairline boxes */
   & .grid3:has(.niche-card){gap:14px}
   & .niche-card{background:var(--sand);border:0;padding:30px 28px;border-radius:22px 30px 18px 26px/26px 18px 30px 22px}
-  & .niche-card:nth-child(2){background:#CBD6D1;border-radius:28px 18px 26px 20px/20px 28px 18px 26px}
-  & .niche-card:nth-child(3){background:#BCCAC4}
+  & .niche-card:nth-child(2){background:#CBD3DC;border-radius:28px 18px 26px 20px/20px 28px 18px 26px}
+  & .niche-card:nth-child(3){background:#BCC6D1}
   & .niche-card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
   & .tiers{gap:14px}
   & :is(.tier,.form,.care>div){border:0;border-radius:22px 28px 18px 26px/26px 18px 28px 22px}
