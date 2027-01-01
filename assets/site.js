@@ -96,7 +96,27 @@
       });
     }
 
+    // The die on the button: each press rolls another number, at random, never the one it shows now. The number stays on the next pages.
+    var die = btn.querySelector("svg"), dots = { 1: [8, 8], 2: [4.5, 4.5, 11.5, 11.5], 3: [4.5, 4.5, 8, 8, 11.5, 11.5],
+      4: [4.5, 4.5, 11.5, 4.5, 4.5, 11.5, 11.5, 11.5], 5: [4.5, 4.5, 11.5, 4.5, 8, 8, 4.5, 11.5, 11.5, 11.5],
+      6: [4.5, 4, 11.5, 4, 4.5, 8, 11.5, 8, 4.5, 12, 11.5, 12] };
+    function face(n) {
+      var d = "M3 1h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z";
+      for (var i = 0; i < dots[n].length; i += 2) d += "M" + dots[n][i] + " " + (dots[n][i + 1] - 1.3) + "a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z";
+      die.firstElementChild.setAttribute("d", d);
+      die.dataset.n = n;
+    }
+    function roll() {
+      var n = 1 + Math.floor(Math.random() * 5);
+      if (n >= +die.dataset.n) n++; // skips the number it shows now; the other five are equally likely
+      store.set("look-die", n);
+      face(n);
+      if (die.animate && !window.matchMedia("(prefers-reduced-motion:reduce)").matches) die.animate({ rotate: ["-360deg", "0deg"] }, { duration: 500, easing: "ease-out" });
+    }
+    face(dots[store.get("look-die")] ? store.get("look-die") : 3);
+
     btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-busy") !== "true") roll();
       var seen = store.get("look-seen").split(",");
       seen.push(current() || "original");
       var left = looks.filter(function (l) { return seen.indexOf(l.id || "original") === -1; });
